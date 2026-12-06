@@ -1,0 +1,40 @@
+/* Painel da fazenda (tycoon): HUD, canvas, barra de ferramentas, popups e avisos. */
+#farm{width:45%;display:flex;flex-direction:column;border-left:4px solid #3e2b1b;background:#2b3f25}
+.hud{display:flex;align-items:center;gap:12px;padding:8px 10px;background:linear-gradient(#5e412a,#4a3320);border-bottom:3px solid #2a1c11;font-family:'Press Start 2P',monospace;font-size:9px;color:#fbe7b5;box-shadow:inset 0 2px 0 #7a5636;flex-wrap:wrap}
+.hud .lvl{background:#2a1c11;padding:5px 7px;border-radius:3px}
+.xpbar{width:110px;height:10px;background:#2a1c11;border:2px solid #1c120a;border-radius:2px;position:relative}
+.xpbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#a8dc72,#6fae45);transition:width .5s}
+.hud .sp{flex:1}
+#cvwrap{flex:1;position:relative;overflow:hidden;min-height:0}
+#cv{width:100%;height:100%;display:block;image-rendering:pixelated}
+#farm{width:50%}
+.hud{flex-wrap:wrap;row-gap:6px;gap:10px}
+.hud .nick{cursor:pointer;background:#2a1c11;padding:5px 7px;border-radius:3px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud .nick:hover{filter:brightness(1.2)}
+.ftools{display:flex;gap:5px;padding:6px 8px;background:#3e2b1b;border-bottom:3px solid #2a1c11;flex-wrap:wrap;align-items:center}
+.ftools .pbtn{font-size:8px;padding:6px 7px}
+.ftools .sp{flex:1}
+.ftools .zoom{display:flex;gap:3px}
+.ftools .zoom .pbtn{width:26px;padding:6px 0;text-align:center}
+#cv{cursor:grab;touch-action:none}
+#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;z-index:4;width:max-content;max-width:94%}
+.tmsg{font-family:'Press Start 2P';font-size:8px;line-height:1.6;background:#fbefd0;color:#4a3320;border:3px solid #6b4f35;padding:8px 11px;border-radius:4px;opacity:0;transform:translateY(-8px);transition:.3s;box-shadow:0 4px 14px #0006;text-align:center}
+.tmsg.on{opacity:1;transform:none}
+#farmPop{position:absolute;z-index:5;display:none;background:#f1e2c0;color:#3b2a1a;border:3px solid #6b4f35;box-shadow:0 0 0 3px #2a1c11,0 10px 30px #000a;border-radius:5px;padding:8px 10px;min-width:190px;max-width:290px;font-size:12.5px}
+#farmPop.on{display:block}
+#farmPop .ph{display:flex;align-items:center;gap:8px;margin-bottom:6px}#farmPop .ph b{flex:1;font-size:13px}
+#farmPop .ph button{border:0;background:none;cursor:pointer;font-size:14px;color:#7a5c3c}
+#farmPop .sub{font-size:12px;color:#7a5c3c;margin:4px 0}
+#farmPop .pbtn{margin:6px 4px 0 0;font-size:8px}
+#farmPop .seeds{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0}
+#farmPop .seeds button{display:flex;flex-direction:column;align-items:center;background:#fbf2dc;border:2px solid #c9a978;border-radius:4px;padding:4px 0;cursor:pointer;font-size:17px}
+#farmPop .seeds button:hover:not(:disabled){border-color:#557f3c;background:#eaf5d8}
+#farmPop .seeds button:disabled{opacity:.5;cursor:not-allowed}
+#farmPop .seeds small{font-size:9px;color:#7a5c3c;font-family:'JetBrains Mono'}
+#farmPop .arow{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px dashed #d9bf93}
+#farmPop .pfoot{border-top:1px solid #d9bf93;margin-top:8px;padding-top:2px}
+.chk{display:flex;align-items:center;gap:6px;font-size:12px;color:#7a5c3c;margin-top:6px;cursor:pointer}
+#placeBar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:none;align-items:center;gap:10px;background:#2a1c11e8;color:#fbe7b5;border:2px solid #6b4f35;border-radius:5px;padding:6px 10px;font-size:12px;z-index:4;white-space:nowrap}
+#placeBar.on{display:flex}#placeBar .hint{color:#b9a27a;font-size:11px}
+.minihelp{position:absolute;right:8px;bottom:8px;font-size:10.5px;color:#fff;background:#0007;padding:4px 8px;border-radius:4px;pointer-events:none;z-index:3}
+#placeBar{white-space:normal;flex-wrap:wrap;justify-content:center;max-width:94%}
