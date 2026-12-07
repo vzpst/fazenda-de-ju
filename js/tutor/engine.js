@@ -269,28 +269,48 @@ function tUnknown(n){const other=/(fotossintese|celula|historia|geografia|portug
 function tHello(){return{title:'Oi! 👋',secs:[{t:'',html:'<p>Oi! Eu sou a tutora da fazenda. Posso:</p><ul><li>🧩 <b>analisar seu código</b> (compilo, rodo, aponto erros comuns e explico linha por linha);</li><li>🧯 explicar uma <b>mensagem de erro</b>;</li><li>📝 te ajudar a <b>começar um exercício</b> a partir do enunciado;</li><li>💬 explicar um <b>tema do Java</b>, com exemplo e exercício com dicas.</li></ul><p>Tudo aqui é feito no seu navegador, sem IA e sem enviar nada para lugar nenhum.</p>'}],topics:[],ex:null,showAll:true}}
 
 /* ---------------- 4) ENUNCIADO ---------------- */
-function tStatement(q,n){const has=re=>re.test(n),f={};
-  f.reads=has(/\b(leia|ler|le|receba|receber|digite|digitar|digitado|informe|informar|informado|solicite|peca|pedir|entrada|usuario)\b/);
-  const qty=n.match(/\b(\d+)\s+(numeros|notas|valores|alunos|pessoas|produtos|idades|nomes|elementos|inteiros|vezes|funcionarios|animais|precos|salarios|palavras)\b/);
+const T_NUMW={dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,doze:12,quinze:15,vinte:20,trinta:30,cem:100};
+function tStatement(q,n){n=n.replace(/\b(dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|doze|quinze|vinte|trinta|cem)\b/g,w=>T_NUMW[w]);
+  const has=re=>re.test(n),f={};
+  f.reads=has(/\b(leia|ler|le|receba|receber|digite|digitar|digitado|informe|informar|informado|solicite|peca|pedir|entrada|usuario|registra|registre)\b/);
+  const qty=n.match(/\b(\d+)\s+(numeros|notas|valores|alunos|pessoas|produtos|idades|nomes|elementos|inteiros|vezes|funcionarios|animais|precos|salarios|palavras|itens|clientes|cidades|dias|meses|temperaturas|vendas|jogadores|times|livros|carros|frutas)\b/);
   f.sentinel=has(/(ate que|ate o usuario|ate ser|enquanto|para parar|encerra|finaliz|\bfim\b|digitar 0|digitado 0|for zero|for 0|negativo para|sair)/);
   f.loop=!!qty||f.sentinel||has(/\b(repita|repetir|varios|varias|todos os|cada um|sequencia|tabuada|de 1 a|de 1 ate|vezes|lista)\b/);
-  f.store=has(/\b(vetor|array|armazen\w*|guard\w*|ordem inversa|posic\w*|depois mostre)\b/);f.list=has(/\barraylist\b/);
-  f.menu=has(/\b(menu|opcao|opcoes)\b/);f.acc=has(/\b(soma|somar|total|media|contar|conte|quantos|quantas|porcentagem|percentual|acumul\w*)\b/);
-  f.maxmin=has(/\b(o|a|qual o|qual a|mostre o|mostre a) (maior|menor)\b(?! ou igual)|\b(maior|menor) (valor|numero|nota|idade|preco|salario|altura|peso)\b|\b(maximo|minimo)\b/);
-  f.decide=has(/\b(se|caso|verifique|verificar|diga se|maior|menor|aprovado|reprovado|par|impar|positivo|negativo|classifi\w*|valido|invalido|desconto|faixa|categoria)\b/);
+  // comparar cada valor com a média (ou mostrar de novo depois) exige GUARDAR os valores: a média só existe depois de ler tudo
+  f.vsMedia=has(/\b(acima|abaixo|maior\w*|menor\w*|superior\w*|inferior\w*|igua\w*)\s+(que\s+|a\s+|da\s+|de\s+|do\s+)?(a\s+)?media\b|em relacao a media/);
+  f.later=f.vsMedia||has(/\b(ordem inversa|inverso|invertid\w*|depois mostre|em seguida mostre|ao final mostre os)\b/);
+  f.store=f.later||has(/\b(vetor|array|armazen\w*|guard\w*|posic\w*)\b/);f.list=has(/\barraylist\b/);
+  f.menu=has(/\b(menu|opcao|opcoes)\b/);
+  f.avg=has(/\bmedia\b/);f.sum=has(/\b(soma|somar|total)\b/);f.count=has(/\b(quantos|quantas|conte|contar|contagem)\b/);
+  f.pct=has(/\b(porcentagem|percentual)\b/);f.acc=f.avg||f.sum||f.count||f.pct||has(/\bacumul\w*/);
+  f.mult=(has(/\bprecos?\b/)&&has(/\bquantidades?\b/))||has(/\bmultiplic\w*/);
+  f.max=has(/\b(o|a|qual o|qual a|mostre o|mostre a) maior\b(?! ou igual)|\bmaior (valor|numero|nota|idade|preco|salario|altura|peso|temperatura)\b|\bmaximo\b|\bmais (caro|velho|alto|pesado|rapido|vendido|longo)\b/);
+  f.min=has(/\b(o|a|qual o|qual a|mostre o|mostre a) menor\b(?! ou igual)|\bmenor (valor|numero|nota|idade|preco|salario|altura|peso|temperatura)\b|\bminimo\b|\bmais (barato|novo|jovem|baixo|leve|lento|curto)\b/);
+  f.maxmin=f.max||f.min;f.withName=f.maxmin&&has(/\bnomes?\b/);f.reverse=has(/\b(ordem inversa|inverso|invertid\w*|de tras para frente)\b/);
+  f.decide=!f.vsMedia&&has(/\b(se|caso|verifique|verificar|diga se|aprovado|reprovado|par|impar|positivo|negativo|classifi\w*|valido|invalido|desconto|faixa|categoria)\b/);
   f.poo=has(/\b(classe|objeto|objetos|atributo|atributos|construtor|metodo|metodos|getter|setter|encapsul\w*|heranca|herd\w*|subclasse|polimorf\w*|interface|abstrat\w*)\b/);
   f.math=has(/\b(raiz|potencia|elevado|arredond\w*|area|hipotenusa|aleatori\w*|imc)\b/);
-  f.str=has(/\b(letra|letras|caractere\w*|maiuscul\w*|minuscul\w*|palindromo|vogal|vogais|invert\w*)\b/);
+  f.str=has(/\b(letra|letras|caractere\w*|maiuscul\w*|minuscul\w*|palindromo|vogal|vogais)\b/)||has(/\binvert\w* (a|o) (palavra|texto|frase|nome)\b/);
   f.fmt=has(/(duas casas|2 casas|casas decimais)/);
   const score=Object.values(f).filter(Boolean).length;if(score<1)return null;
   const tv=[];if(has(/\b(nome|nomes|palavra|palavras|texto|frase|cidade|sexo)\b/))tv.push('texto → `String` com `sc.next()` (uma palavra) ou `sc.nextLine()` (frase)');
-  if(has(/\b(nota|notas|preco|precos|salario|salarios|peso|altura|media|valor|valores|decimal|real|reais|temperatura|distancia|imc)\b/))tv.push('decimal → `double` com `sc.nextDouble()`');
-  if(has(/\b(idade|idades|quantidade|inteiro|inteiros|numero|numeros|ano|dia|mes|opcao|codigo)\b/))tv.push('inteiro → `int` com `sc.nextInt()`');
-  const N=qty?qty[1]:'N';const ins=[],proc=[],outs=[],steps=[],topics=[];
+  if(has(/\b(nota|notas|preco|precos|salario|salarios|peso|altura|valor|valores|decimal|real|reais|temperatura|temperaturas|distancia|imc)\b/))tv.push('decimal → `double` com `sc.nextDouble()`');
+  if(has(/\b(idade|idades|quantidade|quantidades|inteiro|inteiros|numero|numeros|ano|dia|mes|opcao|codigo)\b/))tv.push('inteiro → `int` com `sc.nextInt()`');
+  f.vt=tv.some(x=>/double/.test(x))||!tv.length?'double':'int';
+  const N=qty?qty[1]:'n',big=f.max&&f.min?'o maior e o menor':f.max?'o maior':'o menor';
+  const ins=[],proc=[],outs=[],steps=[],topics=[];
   if(f.reads){ins.push('Dados digitados pelo usuário'+(qty?` (${qty[1]} ${qty[2]})`:'')+'.');if(tv.length)ins.push('Tipos prováveis: '+tv.join('; ')+'.');topics.push('entrada')}else ins.push('O enunciado não fala em ler do teclado: os valores podem ser fixos no código.');
-  if(f.loop)proc.push(f.sentinel?'Repetir até uma condição de parada (laço `while` / `do-while`).':`Repetir ${qty?qty[1]+' vezes':'várias vezes'} (laço \`for\`).`);
-  if(f.store)proc.push('Guardar os valores para usar depois (vetor).');if(f.list)proc.push('Guardar numa lista que cresce (ArrayList).');
-  if(f.acc)proc.push('Somar / contar / calcular média (acumuladores e contadores).');if(f.maxmin)proc.push('Descobrir o maior / menor valor.');
+  if(!qty&&f.loop&&!f.sentinel)ins.push('O enunciado não diz quantos valores são: leia essa quantidade primeiro (`int n = sc.nextInt();`) ou confira de novo a questão.');
+  if(f.loop)proc.push(f.sentinel?'Repetir até uma condição de parada (laço `while` / `do-while`).':`Repetir ${qty?qty[1]+' vezes':'n vezes'} (laço \`for\`).`);
+  if(f.vsMedia)proc.push('**Guardar os valores num vetor.** A média só existe **depois** de ler todos os valores; só então dá para comparar cada um com ela. Por isso não dá para resolver com um laço só.');
+  else if(f.later)proc.push('Guardar os valores num vetor, porque eles serão usados de novo depois da leitura.');
+  else if(f.store)proc.push('Guardar os valores para usar depois (vetor).');
+  if(f.list)proc.push('Guardar numa lista que cresce (ArrayList).');
+  if(f.mult)proc.push('Para cada item, multiplicar **preço × quantidade** antes de somar ao total.');
+  const accP=[f.sum&&'somar',f.avg&&'calcular a média',f.count&&'contar',f.pct&&'calcular a porcentagem'].filter(Boolean);
+  if(f.acc)proc.push((accP.length?accP.join(' / ').replace(/^./,c=>c.toUpperCase()):'Acumular valores')+' (acumuladores e contadores).');
+  if(f.vsMedia)proc.push('Percorrer o vetor **de novo** (um segundo `for`) comparando cada valor com a média e contando os que passam no teste.');
+  if(f.maxmin)proc.push(`Descobrir ${big} valor.`);
   if(f.decide)proc.push('Tomar decisões (if / else if / else).');if(f.menu)proc.push('Escolher entre opções de um menu (switch).');
   if(f.math)proc.push('Usar contas prontas da classe `Math`.');if(f.str)proc.push('Trabalhar com letras de um texto (métodos de String).');
   if(f.poo)proc.push('Modelar com classes: atributos, construtor e métodos.');
@@ -300,42 +320,69 @@ function tStatement(q,n){const has=re=>re.test(n),f={};
   steps.push('Releia o enunciado e sublinhe: o que **entra**, o que o programa **faz** e o que **sai**.');
   if(f.poo)steps.push('Crie a(s) classe(s): primeiro os **atributos** (o que o objeto tem), depois o **construtor** e os **métodos** (o que ele faz).');
   if(f.reads)steps.push('Crie o `Scanner` e leia os dados com o método do tipo certo.');
-  if(f.acc||f.maxmin)steps.push('**Antes** do laço, crie as variáveis de resultado: acumulador/contador começando em 0'+(f.maxmin?'; para maior/menor, use o primeiro valor lido':'')+'.');
-  if(f.loop)steps.push(f.sentinel?'Monte o laço que para na condição pedida e, **dentro dele**, leia o próximo valor (senão o laço nunca termina).':`Monte um \`for\` de ${qty?qty[1]:'N'} voltas e, dentro dele, leia e processe cada valor.`);
-  if(f.store)steps.push(`Guarde cada valor numa posição do vetor (\`v[i] = ...\`) e percorra de novo depois, se precisar.`);
+  if(f.store)steps.push(`Crie o vetor com ${qty?qty[1]:'n'} posições (de 0 a ${qty?qty[1]-1:'n-1'}).`);
+  if(f.acc)steps.push('**Antes** do laço, crie o acumulador começando em 0 (se ele nascer dentro do laço, zera a cada volta).');
+  if(f.loop)steps.push(f.sentinel?'Monte o laço que para na condição pedida e, **dentro dele**, leia o próximo valor (senão o laço nunca termina).':`Monte um \`for\` de ${qty?qty[1]:'n'} voltas: leia cada valor${f.store?', guarde em `v[i]`':''}${f.mult?', calcule `preco * quantidade`':''}${f.acc&&(f.sum||f.avg||f.mult)?' e some ao acumulador':''}.`);
+  if(f.avg)steps.push(`**Depois** do laço, calcule a média: \`soma / ${qty?qty[1]:'n'}\`.`);
+  if(f.vsMedia)steps.push('Faça um **segundo** `for` pelo vetor: se `v[i]` estiver acima (ou abaixo) da média, some 1 no contador. Atenção: "acima" é `>` e **não** inclui quem é igual à média.');
+  if(f.maxmin)steps.push(`Para ${big}: comece com o **primeiro** valor (não com 0) e troque sempre que achar um ${f.max&&f.min?'maior (ou menor)':f.max?'maior':'menor'}.`+(f.withName?' Como o enunciado pede o **nome**, guarde o nome junto, na mesma hora em que trocar o valor.':''));
+  if(f.reverse)steps.push('Depois de ler tudo, percorra o vetor **de trás para frente**: `for (int i = tamanho - 1; i >= 0; i--)`.');
   if(f.decide)steps.push('Escreva os `if`s com a condição mais **específica** primeiro; confira os limites (`>` ou `>=`?).');
   if(f.menu)steps.push('Use `switch (opcao)` com um `case` para cada opção e `break` no fim de cada um.');
-  steps.push('**Depois** do laço, calcule o que falta (ex.: média = soma / quantidade) e mostre o resultado.');
-  steps.push('Teste com os exemplos do enunciado e com casos-limite (0, negativo, o valor exato do limite).');
+  if(!f.avg)steps.push('**Depois** do laço, calcule o que falta e mostre o resultado.');else steps.push('Mostre os resultados.');
+  steps.push('Teste com os exemplos do enunciado e com casos-limite (0, negativo, o valor exato do limite'+(f.vsMedia?'; todos os valores iguais → ninguém fica acima da média':'')+').');
   if(f.loop)topics.push(f.sentinel?'while':'for');if(f.store)topics.push('vetores');if(f.list)topics.push('arraylist');if(f.acc||f.maxmin)topics.push('acumulador');
   if(f.decide)topics.push('if');if(f.menu)topics.push('switch');if(f.math)topics.push('math');if(f.str)topics.push('string');if(f.poo)topics.push('classes','construtor');
   return{title:'Plano para resolver o exercício',secs:[
     {t:'🧭 Entendendo o enunciado',html:`<p><b>📥 Entradas</b></p><ul>${ins.map(x=>`<li>${mdi(x)}</li>`).join('')}</ul><p><b>⚙️ Processamento</b></p><ul>${(proc.length?proc:['Calcular o que o enunciado pede.']).map(x=>`<li>${mdi(x)}</li>`).join('')}</ul><p><b>📤 Saídas</b></p><ul>${outs.map(x=>`<li>${mdi(x)}</li>`).join('')}</ul>`},
     {t:'🪜 Passo a passo',html:'<ol>'+steps.map(x=>`<li>${mdi(x)}</li>`).join('')+'</ol>'},
-    {t:'🧱 Esqueleto para você completar',html:`<p>Não é a resposta pronta: os <code>// TODO</code> são a sua parte. Quando terminar, cole o código aqui para eu analisar.</p><pre class="ex">${esc(tSkeleton(f,N))}</pre><p><small>Montei o esqueleto a partir de palavras do enunciado — confira se ele combina com o que a questão pede.</small></p>`}],
+    {t:'🧱 Esqueleto para você completar',html:`<p>Não é a resposta pronta: os <code>// TODO</code> são a sua parte. Quando terminar, cole o código aqui para eu analisar.</p><pre class="ex">${esc(tSkeleton(f,N,qty))}</pre><p><small>Montei o esqueleto a partir de palavras do enunciado — confira se ele combina com o que a questão pede.</small></p>`}],
     topics:tOrderTopics(topics),ex:null}}
-function tSkeleton(f,N){const L=[],I='        ';
-  if(f.reads)L.push('import java.util.Scanner;');if(f.list)L.push('import java.util.ArrayList;');if(L.length)L.push('§');
-  if(f.poo)L.push('class NomeDaClasse {          // TODO: dê um nome','    // TODO: atributos (ex.: private String nome;)','','    NomeDaClasse(/* TODO: parâmetros */) {','        // TODO: this.atributo = parametro;','    }','','    // TODO: métodos (ex.: double calcular() { return ...; })','}','');
-  L.push('public class Main {','    public static void main(String[] args) {');
-  if(f.reads)L.push(I+'Scanner sc = new Scanner(System.in);');
-  if(f.acc)L.push(I+'double soma = 0;      // TODO: acumulador (ou int cont = 0; para contar)');
-  if(f.maxmin)L.push(I+'double maior = 0;     // TODO: comece com o PRIMEIRO valor lido');
-  if(f.store)L.push(I+`double[] v = new double[${N}];   // TODO: tipo e tamanho`);
-  if(f.list)L.push(I+'ArrayList<String> lista = new ArrayList<>();');
-  if(f.poo)L.push(I+'// TODO: NomeDaClasse obj = new NomeDaClasse(...);');
-  if(f.loop&&!f.sentinel)L.push('',I+`for (int i = 0; i < ${N}; i++) {`,I+'    // TODO: leia o valor desta volta',f.store?I+'    // TODO: v[i] = valor;':I+'    // TODO: processe o valor',f.acc?I+'    // TODO: soma += valor;':'',I+'}');
-  if(f.loop&&f.sentinel)L.push('',I+'// TODO: leia o primeiro valor',I+'while (/* TODO: condição para continuar */) {',I+'    // TODO: processe o valor',I+'    // TODO: leia o PRÓXIMO valor (senão o laço não para)',I+'}');
-  if(f.menu)L.push('',I+'int opcao = sc.nextInt();',I+'switch (opcao) {',I+'    case 1:',I+'        // TODO',I+'        break;',I+'    default:',I+'        System.out.println("Opção inválida");',I+'}');
-  if(f.decide&&!f.menu)L.push('',I+'if (/* TODO: condição mais específica */) {',I+'    // TODO',I+'} else if (/* TODO */) {',I+'    // TODO',I+'} else {',I+'    // TODO',I+'}');
-  L.push('',I+(f.fmt?'System.out.printf("%.2f%n", /* TODO */);':'System.out.println(/* TODO: resultado */);'),'    }','}');
-  return L.filter(x=>x!=='').map(x=>x==='§'?'':x).join('\n').replace(/\n(\s+)(for|while|switch|if|\/\/ TODO: leia o primeiro|System\.out\.p)/g,'\n\n$1$2').replace(/\n\n\n+/g,'\n\n')}
+/* esqueleto com // TODO. '§' marca linha em branco; null é ignorado */
+function tSkeleton(f,N,qty){const L=[],I='        ',J=I+'    ',B='§',add=(...x)=>L.push(...x);
+  const mx=f.max||!f.min,cmp=mx?'>':'<',nm=f.max&&f.min?'maior':mx?'maior':'menor';
+  if(f.reads)add('import java.util.Scanner;');if(f.list)add('import java.util.ArrayList;');if(L.length)add(B);
+  if(f.poo)add('class NomeDaClasse {          // TODO: dê um nome','    // TODO: atributos (ex.: private String nome;)',B,'    NomeDaClasse(/* TODO: parâmetros */) {','        // TODO: this.atributo = parametro;','    }',B,'    // TODO: métodos (ex.: double calcular() { return ...; })','}',B);
+  add('public class Main {','    public static void main(String[] args) {');
+  if(f.reads)add(I+'Scanner sc = new Scanner(System.in);');
+  if(!qty&&f.loop&&!f.sentinel)add(I+(f.reads?'int n = sc.nextInt();          // TODO: quantos valores serão lidos?':'int n = 5;                      // TODO: quantos valores?'));
+  if(f.store)add(I+`${f.vt}[] v = new ${f.vt}[${N}];`);
+  if(f.acc&&(f.sum||f.avg||f.mult||f.pct||!f.count))add(I+'double soma = 0;   // acumulador: nasce ANTES do laço');
+  if(f.count&&!f.vsMedia)add(I+'int cont = 0;      // contador');
+  if(f.maxmin&&!f.store)add(I+`double ${nm} = 0;  // recebe o 1º valor na 1ª volta (veja o TODO no laço)`,f.withName?I+`String nome${nm==='maior'?'Maior':'Menor'} = "";`:null);
+  if(f.poo)add(I+'// TODO: NomeDaClasse obj = new NomeDaClasse(...);');
+  if(f.list)add(I+'ArrayList<String> lista = new ArrayList<>();');
+  if(f.loop&&!f.sentinel){add(B,I+`for (int i = 0; i < ${N}; i++) {`,J+'// TODO: leia o valor desta volta');
+    if(f.store)add(J+'// TODO: v[i] = valor lido;');
+    if(f.mult)add(J+'// TODO: soma += preco * quantidade;');else if(f.acc&&(f.sum||f.avg||f.pct))add(J+(f.store?'// TODO: soma += v[i];':'// TODO: soma += valor;'));
+    if(f.count&&!f.vsMedia)add(J+'// TODO: if (/* condição */) cont++;');
+    if(f.maxmin&&!f.store)add(J+(f.withName?`// TODO: if (i == 0 || preco ${cmp} ${nm}) { ${nm} = preco; nome${nm==='maior'?'Maior':'Menor'} = nome; }`:`// TODO: if (i == 0 || valor ${cmp} ${nm}) ${nm} = valor;`));
+    if(!f.store&&!f.acc&&!f.maxmin)add(J+'// TODO: processe o valor');
+    add(I+'}')}
+  if(f.loop&&f.sentinel)add(B,I+'// TODO: leia o primeiro valor',I+'while (/* TODO: condição para continuar */) {',J+'// TODO: processe o valor',J+'// TODO: leia o PRÓXIMO valor (senão o laço não para)',I+'}');
+  if(f.avg)add(B,I+`double media = soma / ${N};`);
+  if(f.vsMedia)add(B,I+'int cont = 0;      // contador',I+`for (int i = 0; i < ${N}; i++) {`,J+'if (/* TODO: compare v[i] com a média */) {',J+'    cont++;',J+'}',I+'}');
+  if(f.maxmin&&f.store)add(B,I+`double ${nm} = v[0];   // começa com o PRIMEIRO valor`,I+`for (int i = 1; i < ${N}; i++) {`,J+`// TODO: if (v[i] ${cmp} ${nm}) ${nm} = v[i];`,I+'}');
+  if(f.reverse&&f.store)add(B,I+`for (int i = ${qty?qty[1]-1:'n - 1'}; i >= 0; i--) {   // de trás para frente`,J+'// TODO: mostre v[i]',I+'}');
+  if(f.menu)add(B,I+'int opcao = sc.nextInt();',I+'switch (opcao) {',J+'case 1:',J+'    // TODO',J+'    break;',J+'default:',J+'    System.out.println("Opção inválida");',I+'}');
+  if(f.decide&&!f.menu)add(B,I+'if (/* TODO: condição mais específica */) {',J+'// TODO',I+'} else if (/* TODO */) {',J+'// TODO',I+'} else {',J+'// TODO',I+'}');
+  add(B);const P=(lbl,v)=>add(I+(f.fmt?`System.out.printf("${lbl}: %.2f%n", ${v});`:`System.out.println("${lbl}: " + ${v});`));
+  let any=false;
+  if(f.avg){P('Média','media');any=true}else if(f.sum||f.mult){P('Total','soma');any=true}
+  if(f.count||f.vsMedia){add(I+'System.out.println("Quantidade: " + cont);   // TODO: ajuste o texto');any=true}
+  if(f.maxmin){if(f.withName)add(I+`System.out.println("${nm==='maior'?'Maior':'Menor'}: " + nome${nm==='maior'?'Maior':'Menor'} + " (" + ${nm} + ")");`);else P(nm==='maior'?'Maior':'Menor',nm);any=true}
+  if(f.reverse)any=true;
+  if(!any)add(I+(f.fmt?'System.out.printf("%.2f%n", /* TODO */);':'System.out.println(/* TODO: resultado */);'));
+  while(L[L.length-1]===B)L.pop();
+  add('    }','}');
+  return L.filter(x=>x!=null).map(x=>x===B?'':x).join('\n').replace(/\n\n\n+/g,'\n\n')}
 
 /* ---------------- missões e treinos ligados a cada tema ---------------- */
+/* só sugere missões que o aluno já pode abrir (prefere uma ainda não concluída) */
 function tPractice(topics){const out=[],seen=new Set();
   for(const id of topics.slice(0,3)){const fe=T_FEAT.find(f=>f[0]===id);if(!fe)continue;
-    for(let i=0;i<C.length&&out.length<3;i++){const c=C[i];if(c.type==='quiz'||c.train||seen.has(i))continue;
+    for(let i=0;i<C.length&&out.length<3;i++){const c=C[i];if(c.type==='quiz'||c.train||seen.has(i)||!unlocked(i))continue;
       const txt=cleanSrc(c.sol||'')+' '+strip(c.concept||'');if(!fe[1].test(txt))continue;
-      if(S.done[c.id]&&C.slice(i+1).some((d,j)=>!S.done[d.id]&&fe[1].test(cleanSrc(d.sol||'')+' '+strip(d.concept||''))&&unlocked(i+1+j)))continue;
-      seen.add(i);out.push({i,c,ok:unlocked(i),id});break}}
+      if(S.done[c.id]&&C.slice(i+1).some((d,j)=>!S.done[d.id]&&unlocked(i+1+j)&&fe[1].test(cleanSrc(d.sol||'')+' '+strip(d.concept||''))))continue;
+      seen.add(i);out.push({i,c,id});break}}
   return out}
