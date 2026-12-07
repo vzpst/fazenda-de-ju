@@ -55,7 +55,7 @@
       <button class="pbtn" onclick="openMap()">🗺 Missões</button>
       <button class="pbtn go" onclick="openTrain()">🏋 Treino</button>
       <button class="pbtn ghost" onclick="openShop()">🔍 Ajudas</button>
-      <button class="pbtn ai" onclick="openAiTutor()" title="Tire dúvidas e peça explicações a uma tutora de inteligência artificial">🤖 Tutora IA</button>
+      <button class="pbtn tgo" onclick="openAiTutor()" title="Explica seu código, dúvidas, mensagens de erro e enunciados — grátis, sem IA, no seu navegador">🧑‍🏫 Tutora</button>
     </div>
     <div id="mission" class="card"></div>
     <div id="editorCard" class="card">
@@ -129,6 +129,8 @@
 <!-- tutora de IA (o navegador só conhece o endereço do servidor; nenhuma chave fica aqui) -->
 <script src="js/ai/config.js"></script>
 <script src="js/ai/tutor-client.js"></script>
+<script src="js/tutor/knowledge.js"></script>
+<script src="js/tutor/engine.js"></script>
 <script src="js/ui/ai-tutor.js"></script>
 <script src="js/content/treino.js"></script>
 <script src="js/main.js"></script>

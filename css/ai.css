@@ -34,3 +34,25 @@
 .aiwarn{font-size:11.5px;color:#6d5a8a}
 .aicard .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.aicard .pbtn{font-size:8px}
 @media (max-width:600px){.snav .pbtn{font-size:8px;padding:7px 7px}}
+/* Tutora automática (sem IA): cartões verdes */
+.pbtn.tgo{background:#4f8a3a;box-shadow:inset 0 -3px 0 #35642a;color:#f2ffe8}
+.aicard.tcard{background:#eef6e4;border:2px solid #7fae5e;color:#25331b}.aicard.tcard .aitag{color:#3f6f2a}
+.ttitle{font-size:15px!important;margin:2px 0 6px!important}
+.aicard.tcard .aisec{border-top:1px dashed #a9c98f}
+.aicard.tcard .aisec.bad{background:#fde8e2;border:0;border-left:4px solid #d9694f;border-radius:4px;padding:6px 10px}
+.aicard.tcard .aisec.warn{background:#fff4dc;border:0;border-left:4px solid #e2b04a;border-radius:4px;padding:6px 10px}
+.aicard.tcard .aisec.good{background:#e2f1d6;border:0;border-left:4px solid #5f9a45;border-radius:4px;padding:6px 10px}
+.aicard.tcard .aisec.tex{background:#e4efd8;border:0;border-radius:5px;padding:6px 10px}
+.aicard.tcard .aisec.play{background:#f6ead2;border:0;border-radius:5px;padding:6px 10px}
+.aicard.tcard code{background:#0000000f;color:#6a3a14;padding:0 3px;border-radius:3px}
+.aicard.tcard pre.ex code{color:inherit;background:none}
+.tnote{background:#fff8e1;border-radius:4px;padding:5px 8px;font-size:12.5px}
+ul.tlines{list-style:none;margin:6px 0!important;padding:0!important}
+ul.tlines li{padding:4px 0;border-bottom:1px dotted #c7dbb6}
+.tln{display:inline-block;min-width:24px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;background:#4f8a3a;color:#fff;border-radius:3px;margin-right:4px}
+.tchips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:8px}
+.tchip{font:inherit;font-size:12px;padding:3px 8px;border:1.5px solid #7fae5e;background:#f7fbf2;color:#2f5a1e;border-radius:12px;cursor:pointer}
+.tchip:hover{background:#dff0cf}
+.ttemas,.aiinp{margin:6px 0;font-size:13px}.ttemas summary,.aiinp summary{cursor:pointer;color:#5a3a1e;font-weight:600}
+.aiext{margin-top:14px;border-top:2px dashed #c9b6e6;padding-top:8px;font-size:13px}.aiext>summary{cursor:pointer;color:#5b3fa0;font-weight:600}
+.aiext .aisetup{margin-top:8px}.aiext .aipriv{margin-top:8px}

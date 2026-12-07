@@ -23,7 +23,7 @@ function errBody(e,src){const lines=src.split('\n');const lt=e.line?lines[e.line
 
 /* ---------- execução ---------- */
 function showDisp(disp,note){$('#out').innerHTML=(note?`<span class="sys">${note}</span>\n`:'')+disp.map(d=>d.k==='i'?`<span class="in">${esc(d.v)}</span>\n`:esc(d.v)).join('')}
-function fail(c){if(!c.train){S.fails[c.id]=(S.fails[c.id]||0)+1;save()}farm.sad();if((S.fails[c.id]||0)>=2&&!c.train)setTimeout(()=>$('#tutor .tutor > div:last-child').insertAdjacentHTML('beforeend','<div class="row"><button class="pbtn" onclick="openHelp()">🆘 Travou? Me deixa te ajudar</button></div>'),0)}
+function fail(c){if(!c.train){S.fails[c.id]=(S.fails[c.id]||0)+1;save()}farm.sad();setTimeout(()=>{const t=$('#tutor .tutor > div:last-child');if(t)t.insertAdjacentHTML('beforeend','<div class="row"><button class="pbtn tgo" onclick="tutorFromEditor()" title="A tutora analisa seu código linha por linha (sem IA, nada é enviado)">🧑‍🏫 Pedir explicação à Tutora</button></div>')},0);if((S.fails[c.id]||0)>=2&&!c.train)setTimeout(()=>$('#tutor .tutor > div:last-child').insertAdjacentHTML('beforeend','<div class="row"><button class="pbtn" onclick="openHelp()">🆘 Travou? Me deixa te ajudar</button></div>'),0)}
 function runAll(){const c=CUR;if(c.type==='quiz')return;acClose();const src=ta.value;if(!c.train){S.codes[c.id]=src;save()}
   const r=compile(src);
   if(r.errors){const e=r.errors[0];errLine=e.line;render();if(e.line){const top=(e.line-3)*20;ta.scrollTop=Math.max(0,top)}
