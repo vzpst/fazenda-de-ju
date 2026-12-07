@@ -8,6 +8,9 @@ Jogo educativo para aprender **lógica de programação e Programação Orientad
 
 - **Esquerda — estudo:** missões com lição, editor de código (com autocompletar) e uma tutora que explica cada erro: *onde*, *o que*, *por que* e *como corrigir*.
 - **Direita — fazenda:** cada missão concluída dá moedas e XP e libera sementes, animais, construções e empregados.
+- **🤖 Tutora IA:** tire dúvidas de qualquer matéria ou cole um código para ela explicar (tema, erros, passo a passo, exercício com dicas graduais e solução). As respostas da IA aparecem em cartões roxos; o **analisador local** do jogo (regras, sem IA) aparece em cartões marrons. Precisa do servidor em [`tutor-proxy/`](tutor-proxy/README.md) — sem ele, o jogo mostra como ativar e as ferramentas locais continuam funcionando.
+- **🎨 Visual:** personalize seu personagem (apresentação masculina ou feminina, tons de pele, cabelos, chapéus ou sem chapéu, roupas) e sua casa (paredes, telhado, porta, janelas, chaminé, entrada e detalhes), sempre com **prévia lado a lado** — nada muda antes de você clicar em *Aplicar*.
+- **⛶ Ampliar:** deixa a fazenda em tela cheia; **📚 Voltar ao estudo** (ou Esc) retorna sem perder nada.
 - **Conta:** entre com nickname e senha. O progresso fica salvo no navegador. Para usar em outro computador, use **👤 → Exportar progresso** e depois importe o arquivo lá.
 
 ### Trilha de estudo (33 missões)
@@ -35,9 +38,11 @@ css/                  base, estudo, exercícios, fazenda, janelas
 js/util.js            utilitários + SHA-256
 js/java/              simulador Java: lexer → structure → analyzer → transpiler → runtime
 js/content/           missões básicas, laboratórios, POO, trilha (curriculo.js) e treino
-js/game/              economia, estado/salvamento, contas, sprites, mundo e menus da fazenda
-js/ui/                editor, autocompletar, missão, exercícios, ajuda e janelas
+js/game/              economia, estado/salvamento, contas, sprites, aparência (looks.js), mundo e menus da fazenda
+js/ui/                editor, autocompletar, missão, exercícios, ajuda, janelas, tela ampliada, personalização e tutora IA
+js/ai/                configuração e cliente da tutora IA (só o endereço do servidor — nenhuma chave)
 js/main.js            inicialização
+tutor-proxy/          servidor da tutora IA (Cloudflare Worker) — guarda a chave do provedor de IA
 ```
 
 Não precisa de build: abra o `index.html` ou sirva a pasta (`python -m http.server`). No console do navegador, `selfTest()` roda todas as soluções contra os testes.

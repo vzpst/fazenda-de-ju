@@ -17,7 +17,7 @@ function show(c){CUR=c;const i=C.indexOf(c);errLine=0;acClose();
     tutor('info','Nova missão!',`<p>${S.done[c.id]?'Você já concluiu esta missão — pode praticar à vontade.':'Leia a lição, escreva o código e clique em <b>▶ Executar</b>. Eu vou testar seu programa com várias entradas diferentes, igual um professor corrigindo a prova.'}</p>${(S.hints[c.id]||0)?'<p><b>Dicas já reveladas:</b><br>'+c.hints.slice(0,S.hints[c.id]).map(h=>'• '+esc(h)).join('<br>')+'</p>':''}`)}
   hud();
 }
-function tutor(kind,title,body,extra=''){$('#tutor').innerHTML=`<div class="tutor ${kind}"><div class="tav">👵</div><div style="min-width:0;flex:1"><div class="tname">VOVÓ LURDES · TUTORA</div><h4>${title}</h4>${body}${extra}</div></div>`}
+function tutor(kind,title,body,extra=''){$('#tutor').innerHTML=`<div class="tutor ${kind}"><div class="tav">👵</div><div style="min-width:0;flex:1"><div class="tname">VOVÓ LURDES · ANALISADOR LOCAL <span class="nobot" title="Estas mensagens vêm das regras do próprio jogo, não de inteligência artificial">(sem IA)</span></div><h4>${title}</h4>${body}${extra}</div></div>`}
 function errBody(e,src){const lines=src.split('\n');const lt=e.line?lines[e.line-1]:'';
   return `${e.line?`<p><b>📍 Onde:</b> linha ${e.line} — <code>${esc(lt.trim())}</code></p>`:''}<p><b>🤔 O que aconteceu:</b> ${e.what}</p><p><b>⚙️ Por que:</b> ${e.why}</p><p><b>🛠 Como corrigir:</b> ${e.how}</p>`}
 

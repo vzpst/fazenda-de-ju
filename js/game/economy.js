@@ -80,7 +80,7 @@ function newFarm(){
   add('casa',22,17);
   add('campo',18,22,{crop:'trigo',t:0});add('campo',20,22,{crop:'trigo',t:20});add('campo',18,25);
   add('caminho',23,20);add('caminho',23,21);add('caminho',23,22);add('flores',21,19);add('flores',26,19);add('lampiao',27,20);
-  newOrders(f);return f}
+  tidyYard(f);newOrders(f);return f}
 
 /* ---------- consultas ---------- */
 const F=()=>S.farm;
@@ -156,10 +156,10 @@ function simTick(dt,silent){const f=F();
 }
 function staffWork(s,silent){const f=F();let target=null;
   if(s.k==='lavrador'){target=f.objs.find(o=>o.type==='campo'&&o.crop&&fieldProgress(o)>=1)||f.objs.find(o=>o.type==='campo'&&!o.crop&&o.last);
-    if(target){if(target.crop){const k=target.crop,r=harvest(target);if(r&&r!==-1){target.last=k;if(!silent)farmEvents.push({at:target,txt:'+'+r.n+ITEMS[k].ic});if(plant(target,k)!=='ok')target.last=null}}
+    if(target){if(target.crop){const k=target.crop,r=harvest(target);if(r&&r!==-1){target.last=k;if(!silent)farmEvents.push({at:target,txt:'+'+r.n,ic:k});if(plant(target,k)!=='ok')target.last=null}}
       else if(plant(target,target.last)!=='ok')target.last=null}}
-  else if(s.k==='tratador'){target=f.objs.find(o=>(o.animals||[]).some(a=>a.stock>0)||(BUILD[o.type].item&&o.stock>0));if(target){const r=collectAnimals(target);if(r.got&&!silent)farmEvents.push({at:target,txt:'+'+r.got+ITEMS[r.k].ic})}}
-  else if(s.k==='artesao'){target=f.objs.find(o=>BUILD[o.type].proc&&o.out>0);if(target){const r=collectAnimals(target);if(r.got&&!silent)farmEvents.push({at:target,txt:'+'+r.got+ITEMS[r.k].ic})}}
+  else if(s.k==='tratador'){target=f.objs.find(o=>(o.animals||[]).some(a=>a.stock>0)||(BUILD[o.type].item&&o.stock>0));if(target){const r=collectAnimals(target);if(r.got&&!silent)farmEvents.push({at:target,txt:'+'+r.got,ic:r.k})}}
+  else if(s.k==='artesao'){target=f.objs.find(o=>BUILD[o.type].proc&&o.out>0);if(target){const r=collectAnimals(target);if(r.got&&!silent)farmEvents.push({at:target,txt:'+'+r.got,ic:r.k})}}
   else if(s.k==='vendedor'){const i=f.orders.findIndex(o=>!o.done&&(f.inv[o.k]||0)>=o.q);
     if(i>=0){const o=f.orders[i];deliver(i);if(!silent)farmEvents.push({toast:`🧑‍💼 ${s.nm} entregou o pedido de ${o.who}: +${o.reward} 🪙`})}
     else if(stored()>capacity()*.85){const k=Object.keys(f.inv).sort((a,b)=>f.inv[b]-f.inv[a])[0];const v=sell(k,Math.ceil(f.inv[k]/2));if(v&&!silent)farmEvents.push({toast:`🧑‍💼 ${s.nm} vendeu ${ITEMS[k].n} na feira: +${v} 🪙`})}

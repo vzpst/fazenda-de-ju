@@ -1,0 +1,4 @@
+# Copie para .dev.vars (que NÃO vai para o git) só para testar localmente com `npm run dev`.
+ANTHROPIC_API_KEY=coloque-sua-chave-aqui
+# Opcional: exige um código da turma (os alunos digitam no jogo; não fica no código do site)
+# TUTOR_ACCESS_CODE=

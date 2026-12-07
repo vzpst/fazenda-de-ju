@@ -1,0 +1,17 @@
+{
+  "name": "fazenda-tutora",
+  "private": true,
+  "type": "module",
+  "description": "Servidor da Tutora IA da Fazenda Java (Cloudflare Worker). Guarda a chave do provedor de IA fora do navegador.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node test/validate.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.36.0"
+  }
+}

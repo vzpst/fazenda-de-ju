@@ -1,0 +1,22 @@
+# Configuração do Worker da Tutora IA. NÃO coloque chaves aqui: use `npx wrangler secret put`.
+name = "fazenda-tutora"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Sites que podem chamar a tutora (separados por vírgula, sem barra no final).
+ALLOWED_ORIGINS = "https://vzpst.github.io,http://localhost:5173,http://127.0.0.1:5173"
+PROVIDER = "anthropic"
+MODEL = "claude-opus-5-5"
+EFFORT = "medium"
+MAX_TOKENS = "8000"
+
+# Limite por IP: 8 perguntas por minuto (aproximado, por região do Cloudflare).
+[[ratelimits]]
+name = "TUTOR_LIMITER"
+namespace_id = "4101"
+
+  [ratelimits.simple]
+  limit = 8
+  period = 60

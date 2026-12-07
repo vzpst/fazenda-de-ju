@@ -1,6 +1,6 @@
 /* Estado do jogador (progresso de estudo + fazenda) e salvamento por conta. */
 const LEGACY_SAVE='fazendaJava.v1';
-function defaultState(){return{v:2,xp:0,gold:80,done:{},cur:0,codes:{},inv:{lupa:2,perg:2},hints:{},fails:{},sol:{},trained:0,farm:null,created:Date.now(),last:Date.now()}}
+function defaultState(){return{v:2,xp:0,gold:80,done:{},cur:0,codes:{},inv:{lupa:2,perg:2},hints:{},fails:{},sol:{},trained:0,farm:null,look:null,house:null,created:Date.now(),last:Date.now()}}
 let S=defaultState();
 let ACCOUNT=null;            // nickname logado (null = convidado)
 const saveKey=()=>ACCOUNT?'fj.save.'+ACCOUNT.toLowerCase():'fj.save.__convidado';
@@ -9,6 +9,9 @@ function loadState(raw){
   S=Object.assign(defaultState(),raw||{});
   S.inv=Object.assign({lupa:0,perg:0},S.inv);
   if(!S.farm||!S.farm.objs)S.farm=newFarm();
+  if(!Array.isArray(S.farm.pets))S.farm.pets=[];S.farm.pets=S.farm.pets.filter(p=>p&&PETS[p.k]);
+  /* aparência: valida e, na 1ª vez com a casa nova, arruma os arredores (só em espaços livres) */
+  const firstHouse=!S.house;S.look=cleanLook(S.look);S.house=cleanHouse(S.house);if(firstHouse&&raw&&raw.farm)tidyYard(S.farm);
   /* saves antigos (v1) tinham "owned": vira moedas de compensação */
   if(S.owned){const bonus=Object.values(S.owned).reduce((a,b)=>a+b,0)*40;S.gold+=bonus;delete S.owned}
   S.v=2}

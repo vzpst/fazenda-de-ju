@@ -38,3 +38,11 @@
 #placeBar.on{display:flex}#placeBar .hint{color:#b9a27a;font-size:11px}
 .minihelp{position:absolute;right:8px;bottom:8px;font-size:10.5px;color:#fff;background:#0007;padding:4px 8px;border-radius:4px;pointer-events:none;z-index:3}
 #placeBar{white-space:normal;flex-wrap:wrap;justify-content:center;max-width:94%}
+/* visualização ampliada da fazenda */
+#bWide{font-size:8px}
+#wideBack{display:none;position:absolute;left:8px;top:8px;z-index:6;font-size:9px;padding:9px 11px;box-shadow:inset 0 -3px 0 #3a5c28,0 4px 14px #0008}
+body.wide #wideBack{display:block}
+body.wide #study{display:none}
+body.wide #farm{width:100%;border-left:0}
+body.wide .minihelp::after{content:' · Esc = voltar ao estudo'}
+@media (max-width:900px){body.wide #app{height:100vh;height:100dvh}body.wide #farm{height:100%}body.wide #cvwrap{flex:1;height:auto}}

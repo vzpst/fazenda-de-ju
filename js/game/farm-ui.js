@@ -14,7 +14,9 @@ function openBuild(cat){cat=cat||openBuild.cat||'plant';openBuild.cat=cat;
   if(cat==='plant')h+=`<div class="sec">SEMENTES DISPONÍVEIS</div><div class="chips">${Object.entries(CROPS).map(([k,c])=>`<span class="chip ${cropUnlocked(k)?'':'lock'}">${cropUnlocked(k)?ITEMS[k].ic:'🔒'} ${c.n} · ${c.grow}s · ${c.yield}×${priceOf(k)}🪙${cropUnlocked(k)?'':' · '+c.req+' missões'}</span>`).join('')}</div>`;
   mbox('mBuild',h)}
 
-function openAnimals(){let h=`<button class="pbtn mclose" onclick="closeM('mBuild')">✕</button><h3>🐾 Animais</h3><div class="sub">Cada animal mora numa construção e produz sozinho. Recolha clicando na casa dele — ou contrate um <b>Tratador</b>.</div><div class="grid">`;
+function openAnimals(tab){tab=tab||openAnimals.tab||'farm';openAnimals.tab=tab;let h=`<button class="pbtn mclose" onclick="closeM('mBuild')">✕</button><h3>🐾 Animais</h3><div class="tabs"><button class="${tab==='farm'?'on':''}" onclick="openAnimals('farm')">🐄 Da fazenda</button><button class="${tab==='pets'?'on':''}" onclick="openAnimals('pets')">🐶 Pets</button></div>`;
+  if(tab==='pets'){mbox('mBuild',h+petShopHtml());drawPetPreviews();return}
+  h+=`<div class="sub">Cada animal mora numa construção e produz sozinho. Recolha clicando na casa dele — ou contrate um <b>Tratador</b>.</div><div class="grid">`;
   for(const[k,a]of Object.entries(ANIMALS)){const homes=F().objs.filter(o=>o.type===a.home),free=homes.reduce((s,o)=>s+homeCap(o)-(o.animals||[]).length,0),ok=doneCount()>=a.req,n=F().objs.reduce((s,o)=>s+(o.animals||[]).filter(x=>x.k===k).length,0);
     h+=`<div class="item ${ok?'':'lock'}"><div class="ic">${a.ic}</div><b>${a.n}${n?` <small>(tem ${n})</small>`:''}</b><span>Produz ${ITEMS[a.item].ic} ${ITEMS[a.item].n} (${priceOf(a.item)}🪙) a cada ${a.every}s. Mora no ${BUILD[a.home].n.toLowerCase()}${homes.length?` — ${free} vaga(s)`:' (construa um!)'}.</span>
     <div class="foot"><span class="price">${a.cost} 🪙</span><button class="pbtn go" ${!ok||!free||S.gold<a.cost?'disabled':''} onclick="buyAnimalUI('${k}')">${!ok?lockTxt(a.req):!homes.length?'Sem '+BUILD[a.home].n.toLowerCase():!free?'Sem vaga':'Comprar'}</button></div></div>`}

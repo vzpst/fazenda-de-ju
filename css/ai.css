@@ -1,0 +1,36 @@
+/* Tutora IA: cartões roxos = IA; cartões marrons = analisador local (sem IA). */
+.pbtn.ai{background:#6a4fa3;box-shadow:inset 0 -3px 0 #4a3578;color:#f3eaff}
+.aipill{display:inline-block;margin-left:6px;font-size:11px;padding:2px 8px;border-radius:10px;background:#e6dcc4;color:#5a3a1e;white-space:nowrap}
+.aipill.on{background:#dff0cf;color:#2f5a1e}.aipill.warn{background:#fbe3c8;color:#8a4a12}.aipill.off{background:#eadfd0;color:#7a5c3c}
+.aipill code{background:none;color:inherit;padding:0;font-size:10.5px}
+.aisetup{background:#fff4dc;border:2px dashed #c9a978;border-radius:6px;padding:10px 12px;margin-bottom:10px;font-size:13px;line-height:1.5}
+.aisetup p{margin:6px 0}.aisetup ol{margin:6px 0 6px 18px;padding:0}.aisetup code{background:#00000012;color:#5a3a1e}
+.aiurl{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.aiurl input{flex:1;min-width:200px}
+.aipriv{background:#efe7f8;border:2px solid #c9b6e6;border-radius:6px;padding:6px 10px;margin-bottom:10px;font-size:12.5px;color:#3d2c5a}
+.aipriv summary{cursor:pointer;font-weight:600}.aipriv ul{margin:6px 0 2px 16px;padding:0;line-height:1.5}.aipriv a{color:#5b3fa0}
+.aimodes{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.aimodes button{font:inherit;font-size:12.5px;padding:6px 10px;border:2px solid #c9a978;background:#fffaf0;color:#5a3a1e;border-radius:4px;cursor:pointer}
+.aimodes button.on{background:#6a4fa3;color:#fff;border-color:#4a3578}
+.ailbl{font-family:'Press Start 2P';font-size:8px;color:#5a3a1e;display:block;margin:8px 0 4px}
+#mAiBox textarea,#mAiBox input:not([type=checkbox]){width:100%;font:inherit;font-size:13.5px;padding:8px 10px;border:2px solid #c9a978;border-radius:4px;background:#fffaf0;color:#3b2a1a;resize:vertical}
+#mAiBox textarea.mono{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:#1a1613;color:#e9dfcc;border-color:#6b4f35}
+#mAiBox textarea:focus,#mAiBox input:focus{outline:none;border-color:#6a4fa3}
+.aiattach{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap}.aiattach .ailbl{margin-right:auto}.aiattach .pbtn{font-size:8px}
+.aibtns{margin:10px 0}
+#aiOut{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.aicard{border-radius:6px;padding:10px 12px;font-size:13.5px;line-height:1.55;scroll-margin-top:10px}
+.aicard p{margin:5px 0}.aicard ul,.aicard ol{margin:5px 0 5px 20px;padding:0}.aicard h4{margin:4px 0 4px;font-size:14px}.aicard h5{margin:8px 0 2px;font-size:13px}
+.aicard pre.ex{white-space:pre-wrap;word-break:break-word}
+.aitag{font-family:'Press Start 2P';font-size:7.5px;line-height:1.6;margin-bottom:6px}
+.aicard.me{background:#fbf2dc;border:2px solid #d9bf93;align-self:flex-end;max-width:92%}
+.aicard.ai{background:#f4eefc;border:2px solid #9b83cf;color:#2d2340}.aicard.ai .aitag{color:#5b3fa0}
+.aicard.ai.wait{opacity:.85}
+.aicard.local{background:#f6ead2;border:2px solid #a07a4e;color:#3b2a1a}.aicard.local .aitag{color:#7a4a2a}
+.aicard.err{background:#fde8e2;border:2px solid #e0806a;color:#5a2a1e}
+.aisec{border-top:1px dashed #c9b6e6;padding-top:4px;margin-top:6px}.aisec.ex{background:#ebe3f8;border:0;border-radius:5px;padding:6px 10px}
+.aisec.ctx{background:#fff4dc;border-radius:5px;padding:6px 10px}
+.aihint{background:#fff8e1;border-left:3px solid #e2b04a;padding:4px 8px;margin:6px 0;border-radius:3px}
+.aisol{background:#e6f3dc;border-left:3px solid #557f3c;padding:4px 8px;margin:6px 0;border-radius:3px}
+.aiwarn{font-size:11.5px;color:#6d5a8a}
+.aicard .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.aicard .pbtn{font-size:8px}
+@media (max-width:600px){.snav .pbtn{font-size:8px;padding:7px 7px}}
