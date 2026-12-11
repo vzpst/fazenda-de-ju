@@ -1,7 +1,8 @@
 /* Economia da fazenda (tycoon): catálogos de plantações, animais, construções, decoração,
    empregados e produtos + a simulação que roda a cada segundo (crescimento, produção,
    empregados, salários, dias, chuva e pedidos da vila). */
-const TILE=16,WORLD_W=48,WORLD_H=40,PARCEL=8,DAY_SECS=240;
+const TILE=16,WORLD_W=48,WORLD_H=40,PARCEL=8,DAY_SECS=900;   // 1 dia do jogo = 15 min reais (1 hora do relógio ≈ 37 s)
+const ORDER_SECS=DAY_SECS/2;   // pedidos da vila se renovam 2× por dia (06:00 e 18:00)
 const PCOLS=WORLD_W/PARCEL,PROWS=WORLD_H/PARCEL;
 
 /* ---------- produtos (o que vai para o celeiro e é vendido) ---------- */
@@ -65,10 +66,10 @@ const BUILD={
 
 /* ---------- empregados (são objetos da classe Empregado!) ---------- */
 const STAFF={
-  lavrador:{n:'Lavrador',ic:'👨‍🌾',hire:150,wage:30,unlock:'p1',d:'Colhe os campos prontos e replanta a mesma semente.',code:'class Lavrador extends Empregado {\n    void trabalhar(Fazenda f) {\n        for (Campo c : f.campos)\n            if (c.pronto()) { c.colher(); c.plantar(); }\n    }\n}'},
-  tratador:{n:'Tratador',ic:'🧑‍🍼',hire:220,wage:40,unlock:'p3',d:'Recolhe ovos, leite, lã e trufas dos animais.',code:'class Tratador extends Empregado {\n    void trabalhar(Fazenda f) {\n        for (Animal a : f.animais)\n            f.armazem.add(a.coletar());\n    }\n}'},
-  vendedor:{n:'Vendedor',ic:'🧑‍💼',hire:300,wage:45,unlock:'p6',d:'Atende os pedidos da vila sozinho e vende o excesso do armazém.',code:'class Vendedor extends Empregado {\n    void trabalhar(Fazenda f) {\n        if (f.armazem.cheio()) f.vender();\n        f.atenderPedidos();\n    }\n}'},
-  artesao:{n:'Artesão',ic:'🧑‍🍳',hire:400,wage:55,unlock:'p9',d:'Mantém moinho, laticínio e padarias funcionando (+40% de velocidade).',code:'class Artesao extends Empregado {\n    void trabalhar(Fazenda f) {\n        for (Maquina m : f.maquinas)\n            if (!m.ocupada()) m.produzir();\n    }\n}'}
+  lavrador:{n:'Lavrador',ic:'👨‍🌾',hire:150,wage:110,unlock:'p1',d:'Colhe os campos prontos e replanta a mesma semente.',code:'class Lavrador extends Empregado {\n    void trabalhar(Fazenda f) {\n        for (Campo c : f.campos)\n            if (c.pronto()) { c.colher(); c.plantar(); }\n    }\n}'},
+  tratador:{n:'Tratador',ic:'🧑‍🍼',hire:220,wage:150,unlock:'p3',d:'Recolhe ovos, leite, lã e trufas dos animais.',code:'class Tratador extends Empregado {\n    void trabalhar(Fazenda f) {\n        for (Animal a : f.animais)\n            f.armazem.add(a.coletar());\n    }\n}'},
+  vendedor:{n:'Vendedor',ic:'🧑‍💼',hire:300,wage:170,unlock:'p6',d:'Atende os pedidos da vila sozinho e vende o excesso do armazém.',code:'class Vendedor extends Empregado {\n    void trabalhar(Fazenda f) {\n        if (f.armazem.cheio()) f.vender();\n        f.atenderPedidos();\n    }\n}'},
+  artesao:{n:'Artesão',ic:'🧑‍🍳',hire:400,wage:205,unlock:'p9',d:'Mantém moinho, laticínio e padarias funcionando (+40% de velocidade).',code:'class Artesao extends Empregado {\n    void trabalhar(Fazenda f) {\n        for (Maquina m : f.maquinas)\n            if (!m.ocupada()) m.produzir();\n    }\n}'}
 };
 
 /* ---------- estado novo de fazenda ---------- */
@@ -140,7 +141,8 @@ function deliver(i){const o=F().orders[i];if(!o||o.done)return false;if((F().inv
 /* ---------- simulação (dt em segundos) ---------- */
 const farmEvents=[];   // mensagens para a interface mostrar (toasts / números flutuantes)
 function simTick(dt,silent){const f=F();
-  f.time+=dt;
+  const t0=f.time;f.time+=dt;
+  if(t0<ORDER_SECS&&f.time>=ORDER_SECS){newOrders(f);if(!silent)farmEvents.push({toast:'📜 Novos pedidos chegaram da vila!'})}
   while(f.time>=DAY_SECS){f.time-=DAY_SECS;f.day++;f.rain=Math.random()<.22;newOrders(f);
     let paid=0;for(const s of f.staff){const w=STAFF[s.k].wage;if(S.gold>=w){S.gold-=w;paid+=w;s.strike=false}else s.strike=true}
     if(!silent)farmEvents.push({toast:`☀️ Dia ${f.day}${f.rain?' · 🌧 chuva (plantas crescem +50%)':''}${paid?` · salários pagos: ${paid} 🪙`:''}${f.staff.some(s=>s.strike)?' · ⚠️ falta dinheiro p/ salário!':''}`})}

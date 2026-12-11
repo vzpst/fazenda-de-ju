@@ -44,7 +44,7 @@ function openMarket(){const f=F(),items=Object.entries(f.inv).filter(([,n])=>n>0
 function sellUI(k,n){const v=sell(k,n);if(v){toast(`💰 +${fmtN(v)} 🪙`);farm.float&&0}save();hud();openMarket()}
 function sellAllUI(){let v=0;for(const k of Object.keys(F().inv))v+=sell(k,F().inv[k]);if(v)toast(`💰 Vendeu tudo: +${fmtN(v)} 🪙`);save();hud();openMarket()}
 
-function openOrders(){const f=F(),left=Math.ceil((DAY_SECS-f.time));
+function openOrders(){const f=F(),left=Math.ceil((f.time<ORDER_SECS?ORDER_SECS:DAY_SECS)-f.time);
   let h=`<button class="pbtn mclose" onclick="closeM('mBuild')">✕</button><h3>📜 Pedidos da Vila</h3><div class="sub">Pagam <b>60% a mais</b> que a feira e dão XP. Novos pedidos em ${Math.floor(left/60)}min ${left%60}s.${hasStaff('vendedor')?' Seu Vendedor entrega sozinho quando tiver estoque.':''}</div><div class="orders">`;
   f.orders.forEach((o,i)=>{const have=f.inv[o.k]||0;h+=`<div class="order ${o.done?'done':''}"><div class="who">${o.who}</div><div class="want">${ITEMS[o.k].ic} <b>${o.q}× ${ITEMS[o.k].n}</b></div>
     <div class="have">${o.done?'✅ entregue':`tem ${Math.min(have,o.q)}/${o.q}`}</div><div class="rw">+${o.reward} 🪙 · +${o.xp} XP</div>
