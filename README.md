@@ -2,7 +2,7 @@
 
 Jogo educativo para aprender **lógica de programação e Programação Orientada a Objetos em Java** enquanto você administra uma fazenda pixel-art no estilo tycoon.
 
-**Jogar:** https://vzpst.github.io/fazenda-de-ju/
+**Jogar:** [https://vzpst.github.io/fazenda-de-ju/](https://vzpst.github.io/fazenda-java/)
 
 ## Como funciona
 
